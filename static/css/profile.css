@@ -1,0 +1,269 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f7fc;
+    color: #172b4d;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e6ebf3;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    background: #1764e8;
+    color: white;
+    font-size: 23px;
+    font-weight: 800;
+    border-radius: 12px;
+}
+
+.brand h2 {
+    font-size: 19px;
+    color: #142c50;
+}
+
+.brand span {
+    font-size: 9px;
+    color: #8494aa;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.home-link {
+    color: #1764e8;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* PAGE HEADING */
+
+.page-container {
+    max-width: 950px;
+    margin: 55px auto;
+    padding: 0 22px;
+}
+
+.page-heading {
+    margin-bottom: 35px;
+}
+
+.eyebrow {
+    color: #1764e8;
+    font-size: 11px;
+    letter-spacing: 1.7px;
+    font-weight: 800;
+}
+
+.page-heading h1 {
+    margin: 13px 0;
+    font-size: 36px;
+    color: #142c50;
+}
+
+.page-heading p {
+    color: #71819a;
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 650px;
+}
+
+/* FORM CARD */
+
+.profile-form {
+    background: white;
+    padding: 35px;
+    border: 1px solid #e5ebf4;
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(25, 55, 100, 0.05);
+}
+
+.form-section {
+    padding-bottom: 32px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.section-number {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: #eaf2ff;
+    color: #1764e8;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 14px;
+}
+
+.section-heading h2 {
+    font-size: 19px;
+    color: #172b4d;
+}
+
+.section-heading p {
+    margin-top: 5px;
+    color: #8494aa;
+    font-size: 12px;
+}
+
+/* INPUT GRID */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #394d68;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid #dce4ef;
+    background: #fbfcfe;
+    border-radius: 8px;
+    outline: none;
+    color: #263a56;
+    font-size: 13px;
+    font-family: inherit;
+    transition: 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #1764e8;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(23, 100, 232, 0.10);
+}
+
+.form-group input::placeholder {
+    color: #a4afbf;
+}
+
+/* SUBMIT */
+
+.form-submit {
+    text-align: right;
+}
+
+.form-submit p {
+    text-align: left;
+    color: #8494aa;
+    font-size: 12px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.submit-button {
+    min-height: 50px;
+    padding: 0 25px;
+    background: #1764e8;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.submit-button:hover {
+    background: #0d4fc3;
+    transform: translateY(-2px);
+}
+
+.submit-button span {
+    margin-left: 12px;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    padding: 25px;
+    color: #8a9ab0;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+
+    .navbar {
+        padding: 15px 20px;
+    }
+
+    .brand h2 {
+        font-size: 16px;
+    }
+
+    .page-container {
+        margin: 35px auto;
+    }
+
+    .page-heading h1 {
+        font-size: 28px;
+    }
+
+    .profile-form {
+        padding: 22px 18px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .section-heading h2 {
+        font-size: 16px;
+    }
+
+    .form-submit button {
+        width: 100%;
+    }
+
+}

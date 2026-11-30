@@ -5,37 +5,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>SchemeSaarthi AI | Government Scheme Assistant</title>
+    <title>SchemeSaarthi AI | Find Government Schemes</title>
+
+    <meta name="description"
+          content="Discover government schemes and support opportunities with SchemeSaarthi AI.">
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
+      href="{{ url_for('static', filename='css/style.css') }}?v=3">
 </head>
 
 <body>
 
-    <!-- Navigation -->
+    <!-- NAVIGATION -->
     <header class="navbar">
-        <div class="container nav-content">
+        <div class="nav-container">
 
-            <a href="#" class="logo">
-                <span class="logo-icon">S</span>
-                <span>SchemeSaarthi <strong>AI</strong></span>
+            <a href="{{ url_for('home') }}" class="logo">
+                <div class="logo-icon">S</div>
+                <div class="logo-text">
+                    <h2>SchemeSaarthi</h2>
+                    <span>AI PLATFORM</span>
+                </div>
             </a>
 
-            <button class="menu-toggle" id="menuToggle"
-                    aria-label="Toggle navigation"
-                    aria-expanded="false">
-                ☰
-            </button>
-
-            <nav class="nav-links" id="navLinks">
-                <a href="#home">Home</a>
-                <a href="#explore">Explore Schemes</a>
-                <a href="#how-it-works">How It Works</a>
+            <nav class="nav-links">
+                <a href="{{ url_for('home') }}">Home</a>
                 <a href="#about">About</a>
+                <a href="#features">Features</a>
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
             </nav>
 
-            <a href="#explore" class="nav-button">
+            <a href="{{ url_for('entrepreneur_profile') }}"
+               class="nav-button">
                 Get Started
             </a>
 
@@ -43,284 +44,233 @@
     </header>
 
 
-    <!-- Hero Section -->
+    <!-- HERO SECTION -->
     <main>
 
-        <section class="hero" id="home">
+        <section class="hero">
 
-            <div class="container hero-content">
+            <div class="hero-content">
 
-                <div class="hero-text">
-
-                    <span class="eyebrow">
-                        YOUR GOVERNMENT SCHEME ASSISTANT
-                    </span>
-
-                    <h1>
-                        Find the Right Government Schemes
-                        <span>For Your Future.</span>
-                    </h1>
-
-                    <p>
-                        Discover government schemes, understand
-                        eligibility requirements, and find the
-                        benefits that match your needs with
-                        SchemeSaarthi AI.
-                    </p>
-
-                    <div class="hero-actions">
-                        <a href="#explore" class="primary-button">
-                            Explore Schemes →
-                        </a>
-
-                        <a href="#how-it-works" class="secondary-button">
-                            How It Works
-                        </a>
-                    </div>
-
-                    <div class="trust-text">
-                        Simplifying access to government opportunities.
-                    </div>
-
+                <div class="hero-tag">
+                    <span>✦</span> AI-Powered Government Scheme Discovery
                 </div>
 
-                <div class="hero-card">
+                <h1>
+                    Government Support,
+                    <span>Made Simple.</span>
+                </h1>
 
-                    <div class="card-top">
-                        <span class="status-dot"></span>
-                        SCHEME DISCOVERY ASSISTANT
-                    </div>
+                <p>
+                    Discover government schemes, financial assistance,
+                    subsidies and opportunities that match your needs.
+                    Your journey towards the right support starts here.
+                </p>
 
-                    <div class="assistant-icon">✦</div>
+                <div class="hero-buttons">
 
-                    <h3>How can we help you?</h3>
+                    <a href="{{ url_for('entrepreneur_profile') }}"
+                       class="primary-button">
+                        Get Started
+                        <span>→</span>
+                    </a>
 
-                    <p>
-                        Tell us about your goals. We'll help you
-                        discover relevant government schemes.
-                    </p>
-
-                    <div class="suggestion">
-                        <span>🏢</span>
-                        Starting a new business
-                    </div>
-
-                    <div class="suggestion">
-                        <span>💼</span>
-                        Growing an existing business
-                    </div>
-
-                    <div class="suggestion">
-                        <span>🌱</span>
-                        Exploring financial support
-                    </div>
-
-                    <a href="#explore" class="card-link">
-                        Discover opportunities →
+                    <a href="#features" class="secondary-button">
+                        Explore Features
                     </a>
 
                 </div>
 
+                <div class="hero-trust">
+                    <span>✓</span>
+                    Personalized scheme discovery
+                    <span>✓</span>
+                    Easy-to-understand information
+                </div>
+
             </div>
+
+
+            <!-- HERO VISUAL -->
+            <div class="hero-visual">
+
+                <div class="visual-card">
+
+                    <div class="visual-header">
+                        <div>
+                            <span class="small-label">YOUR OPPORTUNITIES</span>
+                            <h3>Scheme Discovery</h3>
+                        </div>
+                        <div class="visual-icon">✦</div>
+                    </div>
+
+                    <div class="visual-highlight">
+                        <div class="highlight-icon">₹</div>
+                        <div>
+                            <span>Financial Support</span>
+                            <h3>Explore Opportunities</h3>
+                        </div>
+                    </div>
+
+                    <div class="visual-item">
+                        <div class="item-icon blue">01</div>
+                        <div>
+                            <strong>Business Support</strong>
+                            <p>Explore relevant schemes</p>
+                        </div>
+                        <span>→</span>
+                    </div>
+
+                    <div class="visual-item">
+                        <div class="item-icon purple">02</div>
+                        <div>
+                            <strong>Government Subsidies</strong>
+                            <p>Find available assistance</p>
+                        </div>
+                        <span>→</span>
+                    </div>
+
+                    <div class="visual-item">
+                        <div class="item-icon green">03</div>
+                        <div>
+                            <strong>Startup Opportunities</strong>
+                            <p>Discover support programs</p>
+                        </div>
+                        <span>→</span>
+                    </div>
+
+                    <div class="visual-footer">
+                        <span class="status-dot"></span>
+                        Your next opportunity starts here
+                    </div>
+
+                </div>
+
+                <div class="floating-card">
+                    <span>✦</span>
+                    Smart Scheme Discovery
+                </div>
+
+            </div>
+
         </section>
 
 
-        <!-- Search Section -->
-        <section class="search-section" id="explore">
+        <!-- FEATURES SECTION -->
+        <section class="features-section" id="features">
 
-            <div class="container">
+            <div class="section-heading">
+                <span class="section-tag">WHAT WE OFFER</span>
+                <h2>Everything you need, in one place.</h2>
+                <p>
+                    Simplifying the process of discovering government
+                    support and opportunities.
+                </p>
+            </div>
 
-                <div class="section-heading">
-                    <span class="eyebrow">DISCOVER OPPORTUNITIES</span>
-                    <h2>Find Schemes That Match Your Goals</h2>
+            <div class="feature-grid">
+
+                <div class="feature-card">
+                    <div class="feature-icon">✦</div>
+                    <h3>Smart Discovery</h3>
                     <p>
-                        Search by scheme name, business type,
-                        or your area of interest.
+                        Find schemes based on your profile and
+                        business requirements.
                     </p>
                 </div>
 
-                <form class="search-box" id="schemeSearch">
-
-                    <span class="search-icon">⌕</span>
-
-                    <input
-                        type="text"
-                        id="searchInput"
-                        placeholder="Example: Business loan, Startup support..."
-                        aria-label="Search government schemes"
-                    >
-
-                    <button type="submit">
-                        Search Schemes
-                    </button>
-
-                </form>
-
-                <p id="searchMessage" class="search-message"
-                   aria-live="polite"></p>
-
-            </div>
-
-        </section>
-
-
-        <!-- Categories -->
-        <section class="categories section-padding">
-
-            <div class="container">
-
-                <div class="section-heading">
-                    <span class="eyebrow">EXPLORE BY CATEGORY</span>
-                    <h2>What Are You Looking For?</h2>
+                <div class="feature-card">
+                    <div class="feature-icon">₹</div>
+                    <h3>Financial Assistance</h3>
                     <p>
-                        Explore opportunities across different sectors.
+                        Explore loans, grants, subsidies and
+                        other financial support.
                     </p>
                 </div>
 
-                <div class="category-grid">
-
-                    <div class="category-card">
-                        <div class="category-icon">🏢</div>
-                        <h3>MSME & Business</h3>
-                        <p>Support for small and medium enterprises.</p>
-                    </div>
-
-                    <div class="category-card">
-                        <div class="category-icon">🚀</div>
-                        <h3>Startups</h3>
-                        <p>Explore support for new business ventures.</p>
-                    </div>
-
-                    <div class="category-card">
-                        <div class="category-icon">🌾</div>
-                        <h3>Agriculture</h3>
-                        <p>Discover agricultural support programmes.</p>
-                    </div>
-
-                    <div class="category-card">
-                        <div class="category-icon">🎓</div>
-                        <h3>Education</h3>
-                        <p>Explore educational assistance opportunities.</p>
-                    </div>
-
-                    <div class="category-card">
-                        <div class="category-icon">👩</div>
-                        <h3>Women Entrepreneurs</h3>
-                        <p>Discover opportunities for women in business.</p>
-                    </div>
-
-                    <div class="category-card">
-                        <div class="category-icon">💰</div>
-                        <h3>Financial Support</h3>
-                        <p>Explore loans, subsidies and incentives.</p>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- How It Works -->
-        <section class="how-section section-padding" id="how-it-works">
-
-            <div class="container">
-
-                <div class="section-heading">
-                    <span class="eyebrow">SIMPLE PROCESS</span>
-                    <h2>How SchemeSaarthi AI Works</h2>
+                <div class="feature-card">
+                    <div class="feature-icon">✓</div>
+                    <h3>Simple Information</h3>
                     <p>
-                        Find relevant opportunities through three simple steps.
+                        Understand eligibility, benefits and
+                        application procedures.
                     </p>
                 </div>
 
-                <div class="steps-grid">
-
-                    <div class="step-card">
-                        <span class="step-number">01</span>
-                        <h3>Share Your Profile</h3>
-                        <p>
-                            Tell us about your business, goals,
-                            location and requirements.
-                        </p>
-                    </div>
-
-                    <div class="step-card">
-                        <span class="step-number">02</span>
-                        <h3>Discover Schemes</h3>
-                        <p>
-                            Our matching system identifies schemes
-                            that may fit your profile.
-                        </p>
-                    </div>
-
-                    <div class="step-card">
-                        <span class="step-number">03</span>
-                        <h3>Understand & Apply</h3>
-                        <p>
-                            Review eligibility, required documents
-                            and official application links.
-                        </p>
-                    </div>
-
-                </div>
-
             </div>
 
         </section>
 
 
-        <!-- About -->
-        <section class="about-section section-padding" id="about">
+        <!-- ABOUT SECTION -->
+        <section class="about-section" id="about">
 
-            <div class="container about-content">
+            <div class="about-content">
+                <span class="section-tag">ABOUT SCHEMESAARTHI AI</span>
 
-                <div>
-                    <span class="eyebrow">ABOUT OUR PLATFORM</span>
-                    <h2>Making Government Opportunities Easier to Discover.</h2>
-                </div>
+                <h2>
+                    Making government support
+                    <span>accessible to everyone.</span>
+                </h2>
 
                 <p>
-                    SchemeSaarthi AI aims to simplify the process of
-                    discovering government schemes. We want to help
-                    entrepreneurs and individuals understand available
-                    opportunities without struggling through complex
-                    information.
+                    SchemeSaarthi AI aims to simplify the discovery
+                    of government schemes by helping individuals
+                    and entrepreneurs identify opportunities that
+                    may match their needs.
                 </p>
 
+                <a href="{{ url_for('entrepreneur_profile') }}"
+                   class="primary-button">
+                    Create Your Profile →
+                </a>
             </div>
+
+        </section>
+
+
+        <!-- CALL TO ACTION -->
+        <section class="cta-section">
+
+            <h2>Ready to discover your opportunities?</h2>
+
+            <p>
+                Create your profile and begin exploring
+                relevant government schemes.
+            </p>
+
+            <a href="{{ url_for('entrepreneur_profile') }}"
+               class="primary-button">
+                Get Started Now →
+            </a>
 
         </section>
 
     </main>
 
 
-    <!-- Footer -->
+    <!-- FOOTER -->
     <footer class="footer">
 
-        <div class="container footer-content">
+        <div class="footer-content">
 
-            <div>
-                <a href="#" class="logo footer-logo">
-                    <span class="logo-icon">S</span>
-                    <span>SchemeSaarthi <strong>AI</strong></span>
-                </a>
+            <a href="{{ url_for('home') }}" class="logo">
+                <div class="logo-icon">S</div>
+                <div class="logo-text">
+                    <h2>SchemeSaarthi</h2>
+                    <span>AI PLATFORM</span>
+                </div>
+            </a>
 
-                <p>
-                    Your companion for discovering government opportunities.
-                </p>
-            </div>
-
-            <p class="copyright">
-                © 2026 SchemeSaarthi AI. All rights reserved.
+            <p>
+                Simplifying government scheme discovery through technology.
             </p>
+
+            <span>© 2026 SchemeSaarthi AI. All rights reserved.</span>
 
         </div>
 
     </footer>
 
-    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 
 </body>
 </html>

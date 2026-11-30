@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SchemeSaarthi AI | Admin Panel</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fc;
+            color: #1e293b;
+        }
+
+        header {
+            background: #123c80;
+            color: white;
+            padding: 22px 6%;
+        }
+
+        header h1 {
+            font-size: 24px;
+        }
+
+        header p {
+            margin-top: 6px;
+            color: #dbeafe;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #123c80;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5deeb;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: 2px solid #bfdbfe;
+            border-color: #2563eb;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1747ad;
+        }
+
+        .message {
+            padding: 12px;
+            background: #eff6ff;
+            border-radius: 8px;
+            margin-bottom: 18px;
+        }
+
+        .scheme {
+            border: 1px solid #e2e8f0;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 14px;
+        }
+
+        .scheme h3 {
+            color: #123c80;
+            margin-bottom: 8px;
+        }
+
+        .status {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 5px 10px;
+            background: #fff7ed;
+            color: #9a3412;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .empty {
+            color: #64748b;
+            padding: 12px 0;
+        }
+
+        @media(max-width: 650px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>SchemeSaarthi AI</h1>
+    <p>Government Scheme Management Panel</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Add Government Scheme</h2>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('admin_panel') }}">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Scheme Code *</label>
+                    <input type="text" name="scheme_code" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Scheme Name *</label>
+                    <input type="text" name="scheme_name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Government Level</label>
+                    <select name="government_level">
+                        <option value="Central">Central Government</option>
+                        <option value="State">State Government</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>State</label>
+                    <input type="text" name="state" placeholder="e.g. Tamil Nadu">
+                </div>
+
+                <div class="form-group">
+                    <label>Department</label>
+                    <input type="text" name="department">
+                </div>
+
+                <div class="form-group">
+                    <label>Sector</label>
+                    <input type="text" name="sector" placeholder="e.g. MSME">
+                </div>
+
+                <div class="form-group full">
+                    <label>Description</label>
+                    <textarea name="description"></textarea>
+                </div>
+
+                <div class="form-group full">
+                    <label>Eligibility Summary</label>
+                    <textarea name="eligibility_summary"></textarea>
+                </div>
+
+                <div class="form-group full">
+                    <label>Benefits</label>
+                    <textarea name="benefits"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Official Information URL</label>
+                    <input type="url" name="official_info_url">
+                </div>
+
+                <div class="form-group">
+                    <label>Application URL</label>
+                    <input type="url" name="application_url">
+                </div>
+
+                <div class="form-group">
+                    <label>Source Name</label>
+                    <input type="text" name="source_name">
+                </div>
+
+                <div class="form-group">
+                    <label>Source URL</label>
+                    <input type="url" name="source_url">
+                </div>
+
+                <div class="form-group">
+                    <label>Last Verified Date</label>
+                    <input type="date" name="last_verified">
+                </div>
+
+            </div>
+
+            <br>
+
+            <button type="submit">Save Government Scheme</button>
+
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Stored Government Schemes</h2>
+
+        {% if schemes %}
+
+            {% for scheme in schemes %}
+
+                <div class="scheme">
+                    <h3>{{ scheme["scheme_name"] }}</h3>
+
+                    <p><strong>Code:</strong> {{ scheme["scheme_code"] }}</p>
+
+                    <p><strong>Government:</strong>
+                        {{ scheme["government_level"] or "Not specified" }}
+                    </p>
+
+                    <p><strong>Department:</strong>
+                        {{ scheme["department"] or "Not specified" }}
+                    </p>
+
+                    <span class="status">
+                        {{ scheme["verification_status"] }}
+                    </span>
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p class="empty">No government schemes have been added yet.</p>
+
+        {% endif %}
+    </div>
+
+</div>
+
+</body>
+</html>
